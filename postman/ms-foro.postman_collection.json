@@ -1,0 +1,785 @@
+{
+  "info": {
+    "name": "ms-foro",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Obtener tokens (requiere ms-usuarios)",
+      "item": [
+        {
+          "name": "Login ADMIN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUsuarios}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreUsuario\": \"admin\",\n  \"clave\": \"Admin2026*\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('tokenAdmin', r.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login MODERADOR",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUsuarios}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreUsuario\": \"moderador\",\n  \"clave\": \"Moderador2026*\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('tokenModerador', r.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login USUARIO camila.rojas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUsuarios}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreUsuario\": \"camila.rojas\",\n  \"clave\": \"Usuario2026*\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('tokenUsuario', r.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login USUARIO diego.soto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUsuarios}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreUsuario\": \"diego.soto\",\n  \"clave\": \"Usuario2026*\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('tokenOtro', r.token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Categorias",
+      "item": [
+        {
+          "name": "GET Listar categorias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/categorias",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Crear categoria (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/categorias",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Viajes\",\n  \"descripcion\": \"Destinos y experiencias\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('idCategoria', r.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear categoria sin permiso (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/categorias",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenUsuario}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cocina\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Categoria por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/categorias/{{idCategoria}}",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Actualizar categoria",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/categorias/{{idCategoria}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Viajes y Turismo\",\n  \"descripcion\": \"Destinos y experiencias\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar categoria",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base}}/api/categorias/{{idCategoria}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Categoria con temas (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base}}/api/categorias/1",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Busqueda y visualizacion",
+      "item": [
+        {
+          "name": "GET Todos los temas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/temas",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Temas por categoria",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/temas?categoriaId=1",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Temas por texto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/temas?texto=java",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Temas por autor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/temas?autor=diego.soto",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Temas recientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/temas/recientes",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Detalle de tema con comentarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/temas/1",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Tema inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/temas/9999",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Publicar temas",
+      "item": [
+        {
+          "name": "POST Publicar tema",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/temas",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenUsuario}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Conciertos imperdibles de este verano\",\n  \"contenido\": \"Que artistas vienen a Chile y cuales vale la pena ver?\",\n  \"categoriaId\": 3\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('idTema', r.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Tema sin token (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/temas",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Tema sin sesion\",\n  \"contenido\": \"No deberia guardarse\",\n  \"categoriaId\": 3\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Tema invalido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/temas",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenUsuario}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"a\",\n  \"contenido\": \"\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar tema propio",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/temas/{{idTema}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenUsuario}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Conciertos imperdibles del verano 2027\",\n  \"contenido\": \"Armemos la lista de artistas confirmados.\",\n  \"categoriaId\": 3\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar tema ajeno (403)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/temas/{{idTema}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenOtro}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Intento de edicion\",\n  \"contenido\": \"No soy el autor\",\n  \"categoriaId\": 3\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Moderador edita tema ajeno",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/temas/{{idTema}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenModerador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Conciertos imperdibles del verano\",\n  \"contenido\": \"Titulo ajustado por moderacion.\",\n  \"categoriaId\": 3\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Comentarios",
+      "item": [
+        {
+          "name": "POST Comentar tema",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/comentarios",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenOtro}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"Yo ya compre mi entrada!\",\n  \"temaId\": \"{{idTema}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('idComentario', r.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Comentarios del tema",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/temas/{{idTema}}/comentarios",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Comentario por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/comentarios/{{idComentario}}",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar comentario propio",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/comentarios/{{idComentario}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenOtro}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"Ya tengo mi entrada, nos vemos alla.\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar comentario ajeno (403)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/comentarios/{{idComentario}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenUsuario}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"Intento de edicion\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Moderador elimina comentario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base}}/api/comentarios/{{idComentario}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenModerador}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar tema (borra sus comentarios)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base}}/api/temas/{{idTema}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenUsuario}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8082",
+      "type": "string"
+    },
+    {
+      "key": "baseUsuarios",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "tokenAdmin",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokenUsuario",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokenOtro",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokenModerador",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idCategoria",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idTema",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idComentario",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
