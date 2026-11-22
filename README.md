@@ -75,3 +75,14 @@ Para correr las pruebas unitarias (no necesitan base de datos):
 ```bash
 ./mvnw test
 ```
+
+## Docker
+
+La imagen se construye en dos etapas (Maven y luego JRE 21) y no incluye el wallet ni el `.env`.
+
+```bash
+docker build -t ms-foro .
+docker run -d --name ms-foro -p 8082:8082   --env-file .env   -e "DB_URL=jdbc:oracle:thin:@foro_tp?TNS_ADMIN=/app/wallet"   -v /ruta/al/Wallet_foro:/app/wallet:ro   ms-foro
+```
+
+En la nube el wallet se descarga desde un bucket S3 privado y las credenciales se leen desde AWS Secrets Manager.
