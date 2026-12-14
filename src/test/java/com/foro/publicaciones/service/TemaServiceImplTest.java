@@ -96,4 +96,36 @@ class TemaServiceImplTest {
 
         verify(temaRepository).buscar(null, null, "java");
     }
+
+    @Test
+    void echarLenaDosVecesNoLaDuplica() {
+        Tema tema = temaDe(3);
+        when(temaRepository.findById(10L)).thenReturn(Optional.of(tema));
+        when(temaRepository.saveAndFlush(tema)).thenReturn(tema);
+
+        temaService.echarLena(10L, token(4, "diego", "USUARIO"));
+        TemaResponse respuesta = temaService.echarLena(10L, token(4, "diego", "USUARIO"));
+
+        assertEquals(List.of(4L), respuesta.lena());
+    }
+
+    @Test
+    void quitarLenaSacaSoloAlUsuarioDelToken() {
+        Tema tema = temaDe(3);
+        tema.getLena().addAll(List.of(4L, 5L));
+        when(temaRepository.findById(10L)).thenReturn(Optional.of(tema));
+        when(temaRepository.saveAndFlush(tema)).thenReturn(tema);
+
+        TemaResponse respuesta = temaService.quitarLena(10L, token(4, "diego", "USUARIO"));
+
+        assertEquals(List.of(5L), respuesta.lena());
+    }
+
+    @Test
+    void noSeEchaLenaATemaInexistente() {
+        when(temaRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(RecursoNoEncontradoException.class,
+                () -> temaService.echarLena(99L, token(4, "diego", "USUARIO")));
+    }
 }

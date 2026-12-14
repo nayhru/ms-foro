@@ -9,6 +9,8 @@ import java.util.List;
 
 public interface ComentarioService {
 
+    List<ComentarioResponse> getComentarios(Long usuarioId);
+
     List<ComentarioResponse> getComentariosPorTema(Long temaId);
 
     ComentarioResponse getComentarioById(Long id);

@@ -91,6 +91,29 @@ public class TemaServiceImpl implements TemaService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el tema con id " + id));
     }
 
+    @Override
+    @Transactional
+    public TemaResponse echarLena(Long id, Jwt usuario) {
+        Tema tema = buscarTema(id);
+        // Es un Set: si el usuario ya habia echado lena no se duplica
+        boolean nueva = tema.getLena().add(Permisos.idUsuario(usuario));
+        Tema actualizado = temaRepository.saveAndFlush(tema);
+        log.info("Lena en tema: id={}, por={}, nueva={}, total={}", id, usuario.getSubject(), nueva,
+                actualizado.getLena().size());
+        return TemaResponse.desde(actualizado);
+    }
+
+    @Override
+    @Transactional
+    public TemaResponse quitarLena(Long id, Jwt usuario) {
+        Tema tema = buscarTema(id);
+        tema.getLena().remove(Permisos.idUsuario(usuario));
+        Tema actualizado = temaRepository.saveAndFlush(tema);
+        log.info("Lena retirada del tema: id={}, por={}, total={}", id, usuario.getSubject(),
+                actualizado.getLena().size());
+        return TemaResponse.desde(actualizado);
+    }
+
     private Categoria buscarCategoria(Long id) {
         return categoriaRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe la categoria con id " + id));

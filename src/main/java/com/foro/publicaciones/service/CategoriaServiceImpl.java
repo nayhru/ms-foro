@@ -43,6 +43,7 @@ public class CategoriaServiceImpl implements CategoriaService {
         Categoria categoria = new Categoria();
         categoria.setNombre(datos.nombre());
         categoria.setDescripcion(datos.descripcion());
+        categoria.setIcono(datos.icono());
         Categoria guardada = categoriaRepository.save(categoria);
         log.info("Categoria creada: id={}, nombre={}", guardada.getId(), guardada.getNombre());
         return guardada;
@@ -57,6 +58,7 @@ public class CategoriaServiceImpl implements CategoriaService {
         }
         categoria.setNombre(datos.nombre());
         categoria.setDescripcion(datos.descripcion());
+        categoria.setIcono(datos.icono());
         log.info("Categoria actualizada: id={}, nombre={}", id, datos.nombre());
         return categoria;
     }
