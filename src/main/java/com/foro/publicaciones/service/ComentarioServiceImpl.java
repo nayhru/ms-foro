@@ -28,6 +28,15 @@ public class ComentarioServiceImpl implements ComentarioService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<ComentarioResponse> getComentarios(Long usuarioId) {
+        List<Comentario> comentarios = usuarioId == null
+                ? comentarioRepository.findAllByOrderByFechaCreacionAsc()
+                : comentarioRepository.findByUsuarioIdOrderByFechaCreacionAsc(usuarioId);
+        return comentarios.stream().map(ComentarioResponse::desde).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<ComentarioResponse> getComentariosPorTema(Long temaId) {
         buscarTema(temaId);
         return comentarioRepository.findByTemaIdOrderByFechaCreacionAsc(temaId)

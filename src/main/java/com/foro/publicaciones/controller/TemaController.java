@@ -68,6 +68,16 @@ public class TemaController {
         return temaService.updateTema(id, tema, usuario);
     }
 
+    @PostMapping("/{id}/lena")
+    public TemaResponse echarLena(@PathVariable Long id, @AuthenticationPrincipal Jwt usuario) {
+        return temaService.echarLena(id, usuario);
+    }
+
+    @DeleteMapping("/{id}/lena")
+    public TemaResponse quitarLena(@PathVariable Long id, @AuthenticationPrincipal Jwt usuario) {
+        return temaService.quitarLena(id, usuario);
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteTema(@PathVariable Long id, @AuthenticationPrincipal Jwt usuario) {

@@ -20,4 +20,8 @@ public interface TemaService {
     TemaResponse updateTema(Long id, TemaRequest tema, Jwt usuario);
 
     void deleteTema(Long id, Jwt usuario);
+
+    TemaResponse echarLena(Long id, Jwt usuario);
+
+    TemaResponse quitarLena(Long id, Jwt usuario);
 }

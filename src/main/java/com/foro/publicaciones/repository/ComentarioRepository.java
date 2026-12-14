@@ -10,4 +10,8 @@ import java.util.List;
 public interface ComentarioRepository extends JpaRepository<Comentario, Long> {
 
     List<Comentario> findByTemaIdOrderByFechaCreacionAsc(Long temaId);
+
+    List<Comentario> findAllByOrderByFechaCreacionAsc();
+
+    List<Comentario> findByUsuarioIdOrderByFechaCreacionAsc(Long usuarioId);
 }

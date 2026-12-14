@@ -3,6 +3,7 @@ package com.foro.publicaciones.dto;
 import com.foro.publicaciones.model.Tema;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public record TemaResponse(
         Long id,
@@ -13,7 +14,8 @@ public record TemaResponse(
         Long usuarioId,
         String autor,
         LocalDateTime fechaCreacion,
-        LocalDateTime fechaActualizacion) {
+        LocalDateTime fechaActualizacion,
+        List<Long> lena) {
 
     public static TemaResponse desde(Tema tema) {
         return new TemaResponse(
@@ -25,6 +27,7 @@ public record TemaResponse(
                 tema.getUsuarioId(),
                 tema.getAutor(),
                 tema.getFechaCreacion(),
-                tema.getFechaActualizacion());
+                tema.getFechaActualizacion(),
+                tema.getLena().stream().sorted().toList());
     }
 }

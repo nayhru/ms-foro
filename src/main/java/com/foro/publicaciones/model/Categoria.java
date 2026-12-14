@@ -27,4 +27,8 @@ public class Categoria {
 
     @Column(name = "DESCRIPCION", length = 200)
     private String descripcion;
+
+    // Clase de Bootstrap Icons que muestra el front (por ejemplo bi-cpu)
+    @Column(name = "ICONO", length = 40)
+    private String icono;
 }

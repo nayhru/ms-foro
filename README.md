@@ -21,8 +21,12 @@ src/main/java/com/foro/publicaciones
 
 ## Base de datos
 
-Tablas `CATEGORIA`, `TEMA` y `COMENTARIO`, definidas en `database/script_ms_foro.sql`.
-Incluye 6 categorías: Tecnología, Videojuegos, Música, Cine y Series, Deportes y Vida Estudiantil.
+Tablas `CATEGORIA`, `TEMA`, `COMENTARIO` y `LENA_TEMA`, definidas en `database/script_ms_foro.sql`.
+Incluye 6 categorías (cada una con su ícono de Bootstrap Icons): Tecnología, Videojuegos, Música, Cine y Series,
+Deportes y Vida Estudiantil, y leña de ejemplo para ver los cuatro niveles de fuego.
+
+Sobre una base que ya existía, `database/migracion_sumativa3_ms_foro.sql` agrega `LENA_TEMA`, la columna `ICONO`
+y la leña de ejemplo sin borrar datos.
 
 `TEMA` y `COMENTARIO` guardan el id y el nombre del autor tomados del token. No hay llave foránea hacia `USUARIO`
 porque cada microservicio administra sus propios datos.
@@ -46,6 +50,9 @@ porque cada microservicio administra sus propios datos.
 | POST | `/api/temas` | Con sesión | Publica un tema |
 | PUT | `/api/temas/{id}` | Autor, MODERADOR o ADMIN | Actualiza un tema |
 | DELETE | `/api/temas/{id}` | Autor, MODERADOR o ADMIN | Elimina un tema y sus comentarios |
+| POST | `/api/temas/{id}/lena` | Con sesión | Echa leña (me gusta) al tema; si ya la había echado no se duplica |
+| DELETE | `/api/temas/{id}/lena` | Con sesión | Retira la leña del usuario de la sesión |
+| GET | `/api/comentarios?usuarioId=` | Público | Lista todos los comentarios, con filtro opcional por usuario |
 | GET | `/api/comentarios/{id}` | Público | Obtiene un comentario |
 | POST | `/api/comentarios` | Con sesión | Comenta un tema |
 | PUT | `/api/comentarios/{id}` | Autor, MODERADOR o ADMIN | Actualiza un comentario |
