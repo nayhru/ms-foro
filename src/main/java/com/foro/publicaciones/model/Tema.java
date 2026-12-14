@@ -1,7 +1,9 @@
 package com.foro.publicaciones.model;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -17,10 +19,13 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.BatchSize;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "TEMA")
@@ -60,6 +65,13 @@ public class Tema {
     @OneToMany(mappedBy = "tema", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("fechaCreacion ASC")
     private List<Comentario> comentarios = new ArrayList<>();
+
+    // "Echar lena" equivale a un me gusta: ids de los usuarios (de ms-usuarios) que apoyan el tema
+    @ElementCollection
+    @CollectionTable(name = "LENA_TEMA", joinColumns = @JoinColumn(name = "ID_TEMA"))
+    @Column(name = "ID_USUARIO", nullable = false)
+    @BatchSize(size = 50)
+    private Set<Long> lena = new LinkedHashSet<>();
 
     @PrePersist
     void alCrear() {
