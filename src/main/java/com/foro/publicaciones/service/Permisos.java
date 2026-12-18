@@ -19,7 +19,9 @@ final class Permisos {
 
     static void validarAutorOGestor(Long idAutor, Jwt usuario) {
         boolean esAutor = idAutor.equals(idUsuario(usuario));
-        if (!esAutor && !ROLES_DE_GESTION.contains(usuario.getClaimAsString("rol"))) {
+        String rol = usuario.getClaimAsString("rol");
+        // Set.of no acepta null: un token sin rol se trata como un usuario sin permisos de gestión
+        if (!esAutor && (rol == null || !ROLES_DE_GESTION.contains(rol))) {
             throw new AccesoDenegadoException("Solo el autor, un MODERADOR o un ADMIN pueden realizar esta accion");
         }
     }

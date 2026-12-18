@@ -28,6 +28,10 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
+		<jacoco.version>0.8.16</jacoco.version>
+		<!-- SonarQube Cloud lee el informe de JaCoCo y aplica las mismas exclusiones (ver plugin de JaCoCo) -->
+		<sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
+		<sonar.coverage.exclusions>**/MsForoApplication.java,**/model/**,**/dto/*Request.java</sonar.coverage.exclusions>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -148,6 +152,42 @@
 								</path>
 							</annotationProcessorPaths>
 						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<!--
+				Cobertura de pruebas con JaCoCo: el informe queda en target/site/jacoco (html, xml y csv).
+				Se excluye solo lo que no tiene logica propia:
+				  - MsForoApplication: unicamente arranca Spring con su metodo main.
+				  - model/**: entidades JPA con getters y setters generados por Lombok.
+				  - dto/*Request: records de entrada que solo declaran campos y validaciones.
+				Servicios, controladores, seguridad, mapeos de DTO de respuesta y el manejador
+				de errores se miden completos.
+			-->
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>${jacoco.version}</version>
+				<configuration>
+					<excludes>
+						<exclude>com/foro/publicaciones/MsForoApplication.class</exclude>
+						<exclude>com/foro/publicaciones/model/**</exclude>
+						<exclude>com/foro/publicaciones/dto/*Request.class</exclude>
+					</excludes>
+				</configuration>
+				<executions>
+					<execution>
+						<id>preparar-agente</id>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>informe</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
 					</execution>
 				</executions>
 			</plugin>
